@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 LindaBay Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="player-container">
+        <!-- Header -->
+        <div class="player-header">
+            <h1>🎵 Music Player</h1>
+            <p class="Artist">LindaBay Audio Control</p>
+        </div>
+
+        <!-- Album Art / Visualization -->
+        <div class="album-art">
+            <div class="visualizer">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+
+        <!-- Audio Element (hidden) -->
+        <audio id="audioPlayer"></audio>
+
+        <!-- Song Info -->
+        <div class="song-info">
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            <p id="fileName">No file loaded</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <input 
+                type="range" 
+                id="progressBar" 
+                class="progress-bar" 
+                min="0" 
+                max="100" 
+                value="0"
+            >
+        </div>
+
+        <!-- Main Controls -->
+        <div class="controls">
+            <!-- File Input -->
+            <div class="file-input-group">
+                <label for="fileInput" class="file-label">📁 Choose File</label>
+                <input type="file" id="fileInput" accept="audio/*" style="display: none;">
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="playback-controls">
+                <button id="skipBackBtn" class="control-btn" title="Skip Backward (← arrow)">⏪</button>
+                <button id="playPauseBtn" class="control-btn play-btn" title="Play/Pause (Space)">▶️</button>
+                <button id="skipForwardBtn" class="control-btn" title="Skip Forward (→ arrow)">⏩</button>
+            </div>
+
+            <!-- Additional Controls -->
+            <div class="additional-controls">
+                <button id="muteBtn" class="control-btn" title="Mute/Unmute (M)">🔊</button>
+                <button id="loopBtn" class="control-btn" title="Loop Mode (L)">🔁</button>
+            </div>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="volume-section">
+            <label for="volumeSlider" class="volume-label">Volume</label>
+            <div class="volume-container">
+                <input 
+                    type="range" 
+                    id="volumeSlider" 
+                    class="volume-slider" 
+                    min="0" 
+                    max="100" 
+                    value="70"
+                    title="Volume Control (↑/↓ arrows)"
+                >
+                <span id="volumeValue">70%</span>
+            </div>
+        </div>
+
+        <!-- Speed Control -->
+        <div class="speed-section">
+            <label for="speedSlider" class="speed-label">Speed</label>
+            <div class="speed-container">
+                <input 
+                    type="range" 
+                    id="speedSlider" 
+                    class="speed-slider" 
+                    min="0.5" 
+                    max="2" 
+                    step="0.1" 
+                    value="1"
+                >
+                <span id="speedValue">1.0x</span>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div class="status-bar">
+            <p id="statusMessage">Ready • Press 'Space' to play/pause • Use arrow keys for navigation</p>
+        </div>
+
+        <!-- Keyboard Shortcuts Info -->
+        <div class="keyboard-info">
+            <h3>⌨️ Keyboard Shortcuts</h3>
+            <div class="shortcuts-grid">
+                <div class="shortcut"><kbd>Space</kbd> Play/Pause</div>
+                <div class="shortcut"><kbd>←</kbd> Skip -10s</div>
+                <div class="shortcut"><kbd>→</kbd> Skip +10s</div>
+                <div class="shortcut"><kbd>M</kbd> Mute/Unmute</div>
+                <div class="shortcut"><kbd>L</kbd> Loop Toggle</div>
+                <div class="shortcut"><kbd>↑/↓</kbd> Volume</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
